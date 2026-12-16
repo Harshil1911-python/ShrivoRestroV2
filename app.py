@@ -1,10 +1,11 @@
 """
-Shrivo — local-first restaurant POS / billing.
-Data lives in browser IndexedDB (static/js/Db.js).
-Flask only serves HTML templates and static assets.
+Shrivo — restaurant POS / billing.
+Data lives in SQLite (db_sqlite.py). Flask serves HTML + REST API.
 """
 import os
-from flask import Flask, send_from_directory, abort
+from flask import Flask, send_from_directory, abort, request, jsonify
+
+import db_sqlite as db
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATES = os.path.join(BASE, "templates")
@@ -16,16 +17,16 @@ app = Flask(
     static_url_path="/static",
 )
 
-# Never expose the interactive debugger to end users.
 app.config["DEBUG"] = False
 app.config["PROPAGATE_EXCEPTIONS"] = False
+
+db.init_db()
 
 
 def _html(name: str):
     path = os.path.join(TEMPLATES, name)
     if not os.path.isfile(path):
         abort(404)
-    # Serve as a plain file so JS template literals are never processed by Jinja.
     return send_from_directory(TEMPLATES, name)
 
 
@@ -91,13 +92,124 @@ def favicon():
     abort(404)
 
 
+@app.route("/api/login", methods=["POST"])
+def api_login():
+    data = request.get_json(force=True, silent=True) or {}
+    email = (data.get("email") or "").strip().lower()
+    password = data.get("password") or ""
+    user = db.get_user(email)
+    if not user or not user.get("active"):
+        return jsonify({"ok": False, "error": "Invalid credentials."}), 401
+    if str(user.get("password")) != str(password):
+        return jsonify({"ok": False, "error": "Invalid credentials."}), 401
+    session = {
+        "email": user["email"],
+        "name": user.get("name"),
+        "role": user.get("role"),
+    }
+    return jsonify({"ok": True, "user": session})
+
+
+@app.route("/api/users", methods=["GET"])
+def api_users():
+    return jsonify(db.list_users())
+
+
+@app.route("/api/users", methods=["POST"])
+def api_users_create():
+    data = request.get_json(force=True, silent=True) or {}
+    return jsonify(db.create_user(
+        data.get("email") or "",
+        data.get("name") or "",
+        data.get("password") or "",
+        data.get("role") or "billing",
+    ))
+
+
+@app.route("/api/users/<email>", methods=["PATCH"])
+def api_users_update(email):
+    data = request.get_json(force=True, silent=True) or {}
+    return jsonify(db.update_user(email, data))
+
+
+@app.route("/api/users/<email>", methods=["DELETE"])
+def api_users_delete(email):
+    return jsonify(db.delete_user(email))
+
+
+@app.route("/api/products", methods=["GET"])
+def api_products():
+    return jsonify(db.list_products())
+
+
+@app.route("/api/products", methods=["POST"])
+def api_products_save():
+    data = request.get_json(force=True, silent=True) or {}
+    return jsonify(db.save_product(data))
+
+
+@app.route("/api/clients", methods=["GET"])
+def api_clients():
+    return jsonify(db.list_clients())
+
+
+@app.route("/api/clients", methods=["POST"])
+def api_clients_save():
+    data = request.get_json(force=True, silent=True) or {}
+    return jsonify(db.save_client(data))
+
+
+@app.route("/api/invoices", methods=["GET"])
+def api_invoices():
+    limit = request.args.get("limit", 100, type=int)
+    return jsonify(db.list_invoices(limit))
+
+
+@app.route("/api/invoices", methods=["POST"])
+def api_invoices_create():
+    data = request.get_json(force=True, silent=True) or {}
+    return jsonify(db.create_invoice(data))
+
+
+@app.route("/api/table-layout", methods=["GET"])
+def api_table_layout_get():
+    return jsonify(db.get_table_layout())
+
+
+@app.route("/api/table-layout", methods=["POST"])
+def api_table_layout_save():
+    data = request.get_json(force=True, silent=True) or {}
+    return jsonify(db.save_table_layout(data))
+
+
+@app.route("/api/open-tables", methods=["GET"])
+def api_open_tables_get():
+    return jsonify(db.get_open_tables())
+
+
+@app.route("/api/open-tables", methods=["POST"])
+def api_open_tables_save():
+    data = request.get_json(force=True, silent=True) or {}
+    return jsonify(db.save_open_tables(data))
+
+
+@app.route("/api/waiter-call", methods=["POST"])
+def api_waiter_call():
+    data = request.get_json(force=True, silent=True) or {}
+    return jsonify({"ok": True, "message": "Waiter call queued", "table": data.get("table")})
+
+
 @app.errorhandler(404)
 def not_found(_e):
+    if request.path.startswith("/api/"):
+        return jsonify({"ok": False, "error": "Not found"}), 404
     return _html("login.html"), 404
 
 
 @app.errorhandler(500)
 def server_error(_e):
+    if request.path.startswith("/api/"):
+        return jsonify({"ok": False, "error": "Server error"}), 500
     return (
         "<!DOCTYPE html><html><body style='font-family:system-ui;background:#101010;"
         "color:#f4f4f4;display:grid;place-items:center;min-height:100vh'>"
@@ -107,5 +219,4 @@ def server_error(_e):
 
 
 if __name__ == "__main__":
-    # debug=False avoids the Werkzeug PIN / interactive console screen.
     app.run(debug=False, host="0.0.0.0", port=5000, use_reloader=False)

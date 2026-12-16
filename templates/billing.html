@@ -1408,72 +1408,130 @@
 
   /* ===== POS solid colour system (exact) ===== */
   .topbar {
-    background: #1E293B !important;
-    border-bottom: 1px solid #2A3648 !important;
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E2E8F0 !important;
   }
-  .topbar .clk-time,
-  .topbar .helpline-btn,
-  .topbar .p-name { color: #FFFFFF !important; }
-  .topbar .clk-label,
-  .topbar .p-role { color: #CBD5E1 !important; }
-  .dubai-clock,
-  .helpline-btn,
-  .profile-chip {
-    background: transparent !important;
-    border: 1px solid #3A4658 !important;
+  .topbar .brand-row img { filter: none; }
+  .header-icon-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
   }
-  .profile-avatar {
-    width: 28px !important;
-    height: 28px !important;
-    min-width: 28px !important;
-    background: transparent !important;
-    padding: 0 !important;
-    overflow: hidden;
+  .header-icon-btn:hover { border-color: #CBD5E1; background: #F8FAFC; }
+  .header-icon-btn img { width: 22px; height: 22px; object-fit: contain; display: block; }
+  .header-console-btn {
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #1E293B;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
   }
-  .profile-avatar img {
-    width: 28px !important;
-    height: 28px !important;
-    object-fit: cover;
-    display: block;
+  .header-console-btn:hover { border-color: #CBD5E1; background: #EEF2F7; }
+  .modal-close-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #64748B;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
   }
+  .modal-close-x:hover { color: #0F172A; border-color: #CBD5E1; }
+  .confirm-panel { position: relative; }
+  .shortcuts-list { display: grid; gap: 8px; font-size: 13px; color: #334155; }
+  .shortcuts-list div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #EEF2F7; }
+  .shortcuts-list kbd { border: 1px solid #E2E8F0; padding: 2px 6px; font-size: 11px; background: #F8FAFC; color: #0F172A; }
+  .calc-panel { width: min(280px, 100%); }
+  .calc-display {
+    width: 100%;
+    height: 52px;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #0F172A;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: right;
+    padding: 0 12px;
+    margin-bottom: 10px;
+  }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .calc-grid button {
+    height: 44px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 16px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .calc-grid button:hover { background: #F1F5F9; }
+  .calc-grid button.eq { background: #2563EB; color: #fff; border-color: #2563EB; }
+  .line-disc-btn {
+    margin-left: 6px;
+    height: 24px;
+    padding: 0 8px;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #64748B;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .line-disc-btn.has { color: #B45309; border-color: #F59E0B; background: #FFFBEB; }
 
-  .workspace { background: #F5F7FA !important; }
+  .workspace { background: #F7F6FB !important; }
 
-  .catalog-main { background: #F5F7FA !important; }
+  .catalog-main { background: #F7F6FB !important; }
   .catalog-main .toolbar {
-    background: #343D4B !important;
-    border-bottom: 1px solid #2A323E !important;
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E8E6F0 !important;
   }
-  /* Same bg as search panel — no separate colours */
   .catalog-main .toolbar .btn,
   .catalog-main .toolbar .back-icon-btn,
   .catalog-main .toolbar .table-picker-btn,
   .catalog-main .toolbar .search-wrap,
   .catalog-main .toolbar .shortcode-wrap,
   .catalog-main .toolbar #panelsBtn {
-    background: #343D4B !important;
-    border: 1px solid #4A5568 !important;
-    color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E4E1EC !important;
+    color: #1E1B2E !important;
   }
   .catalog-main .toolbar .search,
   .catalog-main .toolbar .shortcode-wrap input {
     background: transparent !important;
-    color: #FFFFFF !important;
+    color: #1E1B2E !important;
   }
   .catalog-main .toolbar .search::placeholder,
   .catalog-main .toolbar .shortcode-wrap input::placeholder {
-    color: #CBD5E1 !important;
+    color: #8B8798 !important;
   }
   .catalog-main .toolbar .search-icon,
   .catalog-main .toolbar .kbd-hint {
-    color: #CBD5E1 !important;
+    color: #8B8798 !important;
   }
 
   .product-grid {
-    background: #F5F7FA !important;
+    background: #F7F6FB !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 14px !important;
-    padding: 16px !important;
+    gap: 20px !important;
+    padding: 18px !important;
   }
   .product-grid.panel-line,
   .product-grid.panel-photo {
@@ -1484,6 +1542,7 @@
     border: 1px solid #DCE2EA !important;
     color: #1E293B !important;
     box-shadow: 0 1px 2px rgba(30, 41, 59, 0.04);
+    min-height: 168px !important;
   }
   .product-card:hover {
     border-color: #C5CDD8 !important;
@@ -1505,14 +1564,29 @@
     background: #FFFFFF !important;
     color: #1E293B !important;
   }
+  .product-grid.panel-photo .product-card {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 200px !important;
+  }
   .product-grid.panel-photo .price {
-    background: #E9EDF3 !important;
-    color: #1E293B !important;
+    background: #F5C518 !important;
+    color: #111111 !important;
+    margin-top: auto !important;
+    padding: 8px 10px !important;
+    font-weight: 700 !important;
+    width: 100%;
+  }
+  .product-grid.panel-photo .name {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .cart-pane {
-    background: #FFFFFF !important;
-    border-left: 1px solid #DCE2EA !important;
+    background: #FAFAFC !important;
+    border-left: 1px solid #E8E6F0 !important;
     display: flex !important;
     flex-direction: column !important;
     min-height: 0 !important;
@@ -1621,11 +1695,16 @@
     border-color: #2563EB !important;
     color: #FFFFFF !important;
   }
+  #saveBtn {
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  #saveBtn:hover,
   #saveBtn.save-fill {
     background: #16a34a !important;
     border-color: #16a34a !important;
     color: #fff !important;
-    transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
   }
   #saveBtn.save-fill::after {
     content: "";
@@ -1638,6 +1717,79 @@
     from { transform: translateX(-100%); }
     to { transform: translateX(100%); }
   }
+  .qty-cell {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    min-width: 84px;
+  }
+  .qty-cell .qty-val {
+    min-width: 22px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: #1E1B2E;
+  }
+  .qty-icon-btn {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #E4E1EC;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .qty-icon-btn img { width: 12px; height: 12px; display: block; }
+  .cart-table td.qty { text-align: center; vertical-align: middle; }
+  .cart-table td.price { text-align: right; white-space: nowrap; }
+  .cart-total-box {
+    background: linear-gradient(135deg, rgba(24,0,173,0.12), rgba(24,0,173,0.04)) !important;
+    border: 1px solid rgba(24,0,173,0.18) !important;
+    color: #1800AD !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em;
+  }
+  .line-remove-icon {
+    width: 26px;
+    height: 26px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0.55;
+  }
+  .line-remove-icon:hover { opacity: 1; }
+  .line-remove-icon img { width: 16px; height: 16px; display: block; }
+  .pay-modal-panel { width: min(420px, 100%); }
+  .pay-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+  .pay-modes button {
+    height: 44px;
+    border: 1px solid #E4E1EC;
+    background: #FFFFFF;
+    color: #1E1B2E;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .pay-modes button.active {
+    border-color: #1800AD;
+    background: rgba(24,0,173,0.08);
+    color: #1800AD;
+  }
+  .pay-summary { display: grid; gap: 8px; font-size: 13px; color: #475569; margin-bottom: 16px; }
+  .pay-summary div { display: flex; justify-content: space-between; }
+  .pay-summary .grand { font-size: 18px; font-weight: 800; color: #1800AD; padding-top: 8px; border-top: 1px solid #E8E6F0; }
+  .orders-list { max-height: 360px; overflow: auto; display: grid; gap: 8px; }
+  .orders-list .ord {
+    border: 1px solid #E8E6F0;
+    background: #FFFFFF;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .orders-list .ord strong { display: block; color: #1E1B2E; }
+  .orders-list .ord span { color: #64748B; font-size: 12px; }
 
   /* Popups / modals */
   .confirm-panel,
@@ -1728,29 +1880,147 @@
       </div>
     </div>
     <div class="top-actions">
-      <div class="dubai-clock" title="Asia/Dubai">
-        <div class="clk-time" id="dubaiTime">--:--:--</div>
-        <div class="clk-label">UAE time</div>
-      </div>
-      <button type="button" class="helpline-btn" id="helplineBtn">Helpline</button>
-      <div class="profile-wrap">
-        <button type="button" class="profile-chip" id="profileBtn" title="Account" aria-haspopup="true" aria-expanded="false">
-          <div class="profile-avatar" id="profileAvatar"><img src="/static/assets/icons/profile.png" alt="" id="profileAvatarImg"></div>
-          <div class="profile-meta">
-            <div class="p-name" id="profileName">Staff</div>
-            <div class="p-role" id="profileRole">billing</div>
-          </div>
-        </button>
-        <div class="profile-menu" id="profileMenu" hidden>
-          <button type="button" class="danger" id="logoutBtn">Sign out</button>
-        </div>
-      </div>
+      <button type="button" class="header-icon-btn" id="alarmBtn" title="Call waiter">
+        <img src="/static/assets/icons/alarm.png" alt="Alarm">
+      </button>
+      <button type="button" class="header-icon-btn" id="keysBtn" title="Shortcut keys">
+        <img src="/static/assets/icons/keys.png" alt="Keys">
+      </button>
+      <button type="button" class="header-icon-btn" id="calcBtn" title="Calculator">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E1B2E" stroke-width="2"><rect x="4" y="2" width="16" height="20"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="8" y2="12.01"/><line x1="12" y1="12" x2="12" y2="12.01"/><line x1="16" y1="12" x2="16" y2="12.01"/><line x1="8" y1="16" x2="8" y2="16.01"/><line x1="12" y1="16" x2="12" y2="16.01"/><line x1="16" y1="16" x2="16" y2="16.01"/></svg>
+      </button>
+      <button type="button" class="header-icon-btn" id="settingsBtn" title="Settings">
+        <img src="/static/assets/icons/settings.png" alt="Settings">
+      </button>
+      <button type="button" class="header-icon-btn" id="ordersBtn" title="Recent orders">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E1B2E" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+      </button>
+      <a class="header-console-btn" href="/console" id="consoleHeaderBtn">Console</a>
     </div>
   </header>
+
+  <div class="confirm-modal" id="waiterModal" hidden>
+    <div class="confirm-backdrop" data-close-waiter></div>
+    <div class="confirm-panel" role="dialog">
+      <button type="button" class="modal-close-x" data-close-waiter aria-label="Close">×</button>
+      <h3>Call waiter</h3>
+      <p>This will call a waiter to this station. Confirm to send the request.</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn" data-close-waiter>Cancel</button>
+        <button type="button" class="btn btn-accent" id="confirmWaiterBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confirm-modal" id="keysModal" hidden>
+    <div class="confirm-backdrop" data-close-keys></div>
+    <div class="confirm-panel" role="dialog" style="width:min(420px,100%)">
+      <button type="button" class="modal-close-x" data-close-keys aria-label="Close">×</button>
+      <h3>Shortcut keys</h3>
+      <div class="shortcuts-list" style="margin-top:12px">
+        <div><span>Focus search</span><kbd>/</kbd></div>
+        <div><span>Add product 1–9</span><kbd>1</kbd>–<kbd>9</kbd></div>
+        <div><span>Qty + / −</span><kbd>+</kbd> / <kbd>−</kbd></div>
+        <div><span>Remove line</span><kbd>Del</kbd></div>
+        <div><span>Back to tables</span><kbd>Esc</kbd></div>
+        <div><span>Charge / Continue</span><kbd>Enter</kbd> / <kbd>F4</kbd></div>
+        <div><span>Hold</span><kbd>F2</kbd></div>
+        <div><span>Partial</span><kbd>F3</kbd></div>
+        <div><span>Open calculator</span><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="confirm-modal" id="payModal" hidden>
+    <div class="confirm-backdrop" data-close-pay></div>
+    <div class="confirm-panel pay-modal-panel" role="dialog">
+      <button type="button" class="modal-close-x" data-close-pay aria-label="Close">×</button>
+      <h3>Payment</h3>
+      <p style="margin:6px 0 0;color:#64748B;font-size:13px">Select payment mode and proceed to invoice.</p>
+      <div class="pay-modes" id="payModes">
+        <button type="button" data-pay="cash" class="active">Cash</button>
+        <button type="button" data-pay="card">Card</button>
+        <button type="button" data-pay="other">Other</button>
+        <button type="button" data-pay="partial">Partial</button>
+      </div>
+      <div class="pay-summary" id="paySummary"></div>
+      <div class="confirm-actions">
+        <button type="button" class="btn" data-close-pay>Cancel</button>
+        <button type="button" class="btn btn-accent" id="payProceedBtn">Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confirm-modal" id="notesModal" hidden>
+    <div class="confirm-backdrop" data-close-notes></div>
+    <div class="confirm-panel" role="dialog">
+      <button type="button" class="modal-close-x" data-close-notes aria-label="Close">×</button>
+      <h3>Kitchen notes</h3>
+      <p style="margin:6px 0 12px;color:#64748B;font-size:13px">Note sent with the order to kitchen display.</p>
+      <textarea id="kitchenNotesField" class="field" rows="4" style="width:100%;padding:10px;border:1px solid #E4E1EC;background:#fff;color:#1E1B2E;font:inherit" placeholder="e.g. No onions, extra spicy"></textarea>
+      <div class="confirm-actions" style="margin-top:14px">
+        <button type="button" class="btn" data-close-notes>Cancel</button>
+        <button type="button" class="btn btn-accent" id="notesSaveBtn">Save note</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confirm-modal" id="ordersModal" hidden>
+    <div class="confirm-backdrop" data-close-orders></div>
+    <div class="confirm-panel" role="dialog" style="width:min(460px,100%)">
+      <button type="button" class="modal-close-x" data-close-orders aria-label="Close">×</button>
+      <h3>Recent orders</h3>
+      <div class="orders-list" id="ordersList" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="confirm-modal" id="settingsModal" hidden>
+    <div class="confirm-backdrop" data-close-settings></div>
+    <div class="confirm-panel" role="dialog">
+      <button type="button" class="modal-close-x" data-close-settings aria-label="Close">×</button>
+      <h3>Settings</h3>
+      <p style="margin-top:10px;color:#64748B;font-size:13px;line-height:1.5">POS display is fixed to a clean off-white theme. Manage menu, staff, and floor layout from Console.</p>
+      <div class="confirm-actions" style="margin-top:16px">
+        <a class="btn btn-accent" href="/console" style="display:inline-flex;align-items:center;text-decoration:none;padding:0 16px;height:40px">Open Console</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="confirm-modal" id="calcModal" hidden>
+    <div class="confirm-backdrop" data-close-calc></div>
+    <div class="confirm-panel calc-panel" role="dialog">
+      <button type="button" class="modal-close-x" data-close-calc aria-label="Close">×</button>
+      <h3 style="margin-bottom:12px">Calculator</h3>
+      <input class="calc-display" id="calcDisplay" value="0" readonly>
+      <div class="calc-grid" id="calcKeys">
+        <button type="button" data-k="C">C</button>
+        <button type="button" data-k="Back">⌫</button>
+        <button type="button" data-k="%">%</button>
+        <button type="button" data-k="/">÷</button>
+        <button type="button" data-k="7">7</button>
+        <button type="button" data-k="8">8</button>
+        <button type="button" data-k="9">9</button>
+        <button type="button" data-k="*">×</button>
+        <button type="button" data-k="4">4</button>
+        <button type="button" data-k="5">5</button>
+        <button type="button" data-k="6">6</button>
+        <button type="button" data-k="-">−</button>
+        <button type="button" data-k="1">1</button>
+        <button type="button" data-k="2">2</button>
+        <button type="button" data-k="3">3</button>
+        <button type="button" data-k="+">+</button>
+        <button type="button" data-k="0">0</button>
+        <button type="button" data-k=".">.</button>
+        <button type="button" class="eq" data-k="=" style="grid-column:span 2">=</button>
+      </div>
+    </div>
+  </div>
 
   <div class="confirm-modal" id="clearCartModal" hidden>
     <div class="confirm-backdrop" data-close-clear></div>
     <div class="confirm-panel" role="dialog" aria-labelledby="clearCartTitle">
+      <button type="button" class="modal-close-x" data-close-clear aria-label="Close">×</button>
       <h3 id="clearCartTitle">Confirm Clearing Cart</h3>
       <p>All items in this cart will be removed.</p>
       <div class="confirm-actions">
@@ -1832,7 +2102,7 @@
         </div>
         <div class="cart-foot-compact">
           <div class="cart-foot-icons">
-            <button type="button" class="cart-icon-btn" id="discountBtn" title="Discount">
+            <button type="button" class="cart-icon-btn" id="discountBtn" title="Discount on selected item">
               <img src="/static/assets/icons/discount.png" alt="Discount">
             </button>
             <button type="button" class="cart-icon-btn" id="customerBtn" title="Customer">
@@ -1840,6 +2110,9 @@
             </button>
             <button type="button" class="cart-icon-btn" id="splitBtn" title="Split bill">
               <img src="/static/assets/icons/split.png" alt="Split">
+            </button>
+            <button type="button" class="cart-icon-btn" id="notesBtn" title="Kitchen notes">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E1B2E" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
             </button>
             <button type="button" class="cart-icon-btn" id="moreBtn" title="More">
               <img src="/static/assets/icons/more.png" alt="More">
@@ -1895,6 +2168,7 @@
   <div class="confirm-modal customer-modal" id="customerModal" hidden>
     <div class="confirm-backdrop" data-close-customer></div>
     <div class="confirm-panel">
+      <button type="button" class="modal-close-x" data-close-customer aria-label="Close">×</button>
       <h3>Add customer</h3>
       <p>Save guest details for this bill.</p>
       <input class="field" id="custName" placeholder="Full name" autocomplete="name">
@@ -1912,6 +2186,7 @@
   <div class="confirm-modal discount-modal" id="discountModal" hidden>
     <div class="confirm-backdrop" data-close-discount></div>
     <div class="confirm-panel">
+      <button type="button" class="modal-close-x" data-close-discount aria-label="Close">×</button>
       <h3>Discount</h3>
       <p>Enter a value, then choose AED or percent.</p>
       <input class="field" id="discountValueInput" type="number" min="0" step="0.01" placeholder="Amount">
@@ -1983,98 +2258,134 @@
 
 
   const displayName = session.name || session.email || "Staff";
-  document.getElementById("profileName").textContent = displayName;
-  document.getElementById("profileRole").textContent = session.role || "staff";
-  // Keep profile image in header; letter fallback only if image missing
+  // Header is logo + tools only (profile removed)
   const pav = document.getElementById("profileAvatar");
   if (pav && !document.getElementById("profileAvatarImg")) {
     pav.textContent = String(displayName).trim().charAt(0).toUpperCase() || "S";
   }
-  // console/users/sign-out removed from billing header by design
-
-  // Dubai live clock
-  function tickDubaiClock() {
-    try {
-      const fmt = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Dubai",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      });
-      document.getElementById("dubaiTime").textContent = fmt.format(new Date());
-    } catch (e) {
-      document.getElementById("dubaiTime").textContent = new Date().toUTCString().slice(17, 25);
-    }
+  // Header tools: alarm / keys / calculator
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = false;
+    el.removeAttribute("hidden");
   }
-  tickDubaiClock();
-  setInterval(tickDubaiClock, 1000);
-
-  // Optional auto-hide header (Console → Settings)
-  (function bindAutoHeader() {
-    const enabled = (() => {
-      try { return localStorage.getItem("shrivo-header-autohide") === "1"; } catch (e) { return false; }
-    })();
-    const hotzone = document.getElementById("headerHotzone");
-    const topbar = document.getElementById("appTopbar");
-    if (!hotzone || !topbar) return;
-    if (!enabled) {
-      document.body.classList.remove("header-collapsed");
-      hotzone.style.display = "none";
-      return;
-    }
-    let hideTimer = null;
-    function showHeader() {
-      document.body.classList.remove("header-collapsed");
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(hideHeader, 3000);
-    }
-    function hideHeader() {
-      document.body.classList.add("header-collapsed");
-    }
-    topbar.addEventListener("mouseenter", showHeader);
-    topbar.addEventListener("mousemove", showHeader);
-    topbar.addEventListener("focusin", showHeader);
-    hotzone.addEventListener("mouseenter", showHeader);
-    ["click", "keydown"].forEach((ev) => topbar.addEventListener(ev, showHeader));
-    setTimeout(hideHeader, 3000);
-  })();
-
-
-
-  document.getElementById("helplineBtn")?.addEventListener("click", () => {
-    window.location.href = "/helpline";
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = true;
+    el.setAttribute("hidden", "");
+  }
+  document.getElementById("alarmBtn")?.addEventListener("click", () => openModal("waiterModal"));
+  document.querySelectorAll("[data-close-waiter]").forEach((el) => el.addEventListener("click", () => closeModal("waiterModal")));
+  document.getElementById("confirmWaiterBtn")?.addEventListener("click", async () => {
+    try {
+      await fetch("/api/waiter-call", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ table: activeTable || null, at: Date.now() }),
+      });
+    } catch (e) {}
+    closeModal("waiterModal");
+    toast("Waiter call sent", "ok");
   });
-
-  (function bindProfileMenu() {
-    const btn = document.getElementById("profileBtn");
-    const menu = document.getElementById("profileMenu");
-    if (!btn || !menu) return;
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const open = menu.hasAttribute("hidden");
-      if (open) {
-        menu.hidden = false;
-        menu.removeAttribute("hidden");
-        btn.setAttribute("aria-expanded", "true");
-      } else {
-        menu.hidden = true;
-        menu.setAttribute("hidden", "");
-        btn.setAttribute("aria-expanded", "false");
+  document.getElementById("keysBtn")?.addEventListener("click", () => openModal("keysModal"));
+  document.querySelectorAll("[data-close-keys]").forEach((el) => el.addEventListener("click", () => closeModal("keysModal")));
+  document.getElementById("calcBtn")?.addEventListener("click", () => openModal("calcModal"));
+  document.querySelectorAll("[data-close-calc]").forEach((el) => el.addEventListener("click", () => closeModal("calcModal")));
+  document.getElementById("settingsBtn")?.addEventListener("click", () => openModal("settingsModal"));
+  document.querySelectorAll("[data-close-settings]").forEach((el) => el.addEventListener("click", () => closeModal("settingsModal")));
+  document.getElementById("ordersBtn")?.addEventListener("click", async () => {
+    openModal("ordersModal");
+    const list = document.getElementById("ordersList");
+    if (!list) return;
+    list.innerHTML = '<div class="cart-empty">Loading…</div>';
+    try {
+      const rows = await svListInvoices(20);
+      if (!rows.length) { list.innerHTML = '<div class="cart-empty">No recent orders.</div>'; }
+      else {
+        list.innerHTML = rows.map((r) => `
+          <div class="ord">
+            <strong>${escapeHtml(r.invoice_number || "#" + r.id)}</strong>
+            <span>${escapeHtml(String(r.table_no || "—"))} · ${svFormatMoney(r.total)} · ${escapeHtml(r.status || "")}</span>
+          </div>`).join("");
       }
+    } catch (e) {
+      list.innerHTML = '<div class="cart-empty">Could not load orders.</div>';
+    }
+  });
+  document.querySelectorAll("[data-close-orders]").forEach((el) => el.addEventListener("click", () => closeModal("ordersModal")));
+  document.getElementById("notesBtn")?.addEventListener("click", () => {
+    const f = document.getElementById("kitchenNotesField");
+    if (f) f.value = document.getElementById("notesInput").value || "";
+    openModal("notesModal");
+  });
+  document.querySelectorAll("[data-close-notes]").forEach((el) => el.addEventListener("click", () => closeModal("notesModal")));
+  document.getElementById("notesSaveBtn")?.addEventListener("click", () => {
+    const f = document.getElementById("kitchenNotesField");
+    document.getElementById("notesInput").value = f ? f.value.trim() : "";
+    persistActive();
+    closeModal("notesModal");
+    toast("Kitchen note saved", "ok");
+  });
+
+  (function bindCalculator() {
+    const display = document.getElementById("calcDisplay");
+    const keys = document.getElementById("calcKeys");
+    if (!display || !keys) return;
+    let expr = "";
+    function render() { display.value = expr || "0"; }
+    function press(k) {
+      if (k === "C") { expr = ""; render(); return; }
+      if (k === "Back") { expr = expr.slice(0, -1); render(); return; }
+      if (k === "=") {
+        try {
+          const safe = expr.replace(/×/g, "*").replace(/÷/g, "/").replace(/[^0-9+\-*/.%()]/g, "");
+          // eslint-disable-next-line no-new-func
+          const val = Function('"use strict"; return (' + safe + ")")();
+          expr = String(Number.isFinite(val) ? round2(val) : "0");
+        } catch (e) { expr = "0"; }
+        render();
+        return;
+      }
+      if (k === "%") {
+        try {
+          const n = parseFloat(expr) || 0;
+          expr = String(round2(n / 100));
+        } catch (e) {}
+        render();
+        return;
+      }
+      expr += k;
+      render();
+    }
+    keys.querySelectorAll("[data-k]").forEach((btn) => {
+      btn.addEventListener("click", () => press(btn.getAttribute("data-k")));
     });
-    document.addEventListener("click", () => {
-      menu.hidden = true;
-      menu.setAttribute("hidden", "");
-      btn.setAttribute("aria-expanded", "false");
-    });
-    menu.addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("calcModal");
+      if (!modal || modal.hasAttribute("hidden") || modal.hidden) {
+        if (e.ctrlKey && e.altKey && (e.key === "c" || e.key === "C")) {
+          e.preventDefault();
+          openModal("calcModal");
+        }
+        return;
+      }
+      // Calculator owns the keyboard — never let POS cart shortcuts run
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+      if (e.key === "Escape") { closeModal("calcModal"); return; }
+      if (e.key === "c" || e.key === "C" || e.key === "Delete") { press("C"); return; }
+      if (e.key === "Enter" || e.key === "=") { press("="); return; }
+      if (e.key === "Backspace") { press("Back"); return; }
+      const map = { "/": "/", "*": "*", "-": "-", "+": "+", "%": "%", ".": "." };
+      if (e.key >= "0" && e.key <= "9") { press(e.key); return; }
+      if (map[e.key]) { press(map[e.key]); return; }
+    }, true);
   })();
 
-  document.getElementById("logoutBtn")?.addEventListener("click", () => {
-    svLogout();
-    window.location.replace("/login");
-  });
+  function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
 
   /* ---------- Elastic search ---------- */
   function svElasticMatch(query, ...fields) {
@@ -2524,9 +2835,10 @@
         product_id: p.id,
         name: p.name,
         price: Number(p.price) || 0,
-        tax_percent: Number(p.tax_percent) || 0,
+        tax_percent: Number(p.tax_percent) != null && p.tax_percent !== "" ? Number(p.tax_percent) : 5,
         unit: p.unit || "pcs",
         qty: 1,
+        discount: 0,
       });
       selectedLine = 0;
     }
@@ -2563,11 +2875,19 @@
       box.innerHTML = `<table class="cart-table">
         <thead><tr><th>Items</th><th class="qty">Qty</th><th class="price">Price</th></tr></thead>
         <tbody>
-          ${cart.map((it, idx) => `
+          ${cart.map((it, idx) => {
+            const lineGross = (Number(it.price) || 0) * (Number(it.qty) || 0);
+            const lineDisc = Number(it.discount) || 0;
+            const lineNet = Math.max(0, lineGross - lineDisc);
+            return `
             <tr class="${idx === selectedLine ? "selected" : ""}" data-idx="${idx}">
               <td>
-                <div class="line-name">${escapeHtml(it.name)}</div>
-                <button class="remove-line" type="button" data-act="rm" data-id="${it.product_id}" style="margin-top:4px">Remove</button>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                  <div class="line-name">${escapeHtml(it.name)}${lineDisc > 0 ? ` <span style="color:#B45309;font-size:11px;font-weight:600">−${lineDisc.toFixed(2)}</span>` : ""}</div>
+                  <button class="line-remove-icon" type="button" data-act="rm" data-id="${it.product_id}" title="Remove">
+                    <img src="/static/assets/icons/delete.png" alt="">
+                  </button>
+                </div>
               </td>
               <td class="qty">
                 <div class="qty-cell">
@@ -2580,9 +2900,9 @@
                   </button>
                 </div>
               </td>
-              <td class="price">${((Number(it.price) || 0) * (Number(it.qty) || 0)).toFixed(2)}</td>
-            </tr>
-          `).join("")}
+              <td class="price">${lineNet.toFixed(2)}</td>
+            </tr>`;
+          }).join("")}
         </tbody>
       </table>`;
       box.querySelectorAll("[data-act]").forEach((btn) => {
@@ -2593,6 +2913,16 @@
           if (btn.dataset.act === "inc") setQty(id, (Number(line.qty) || 0) + 1);
           else if (btn.dataset.act === "dec") setQty(id, (Number(line.qty) || 0) - 1);
           else if (btn.dataset.act === "rm") setQty(id, 0);
+          else if (btn.dataset.act === "disc") {
+            const cur = Number(line.discount) || 0;
+            const v = prompt("Discount for this item (AED)", String(cur || ""));
+            if (v == null) return;
+            const n = Math.max(0, Number(v) || 0);
+            const max = (Number(line.price) || 0) * (Number(line.qty) || 0);
+            line.discount = Math.min(n, max);
+            renderCart();
+            persistActive();
+          }
         });
       });
       box.querySelectorAll("tr[data-idx]").forEach((el) => {
@@ -2606,7 +2936,7 @@
     const t = cartTotals();
     document.getElementById("totalsBox").innerHTML = `
       <div class="row"><span>Subtotal</span><span>${svFormatMoney(t.subtotal)}</span></div>
-      <div class="row"><span>Tax</span><span>${svFormatMoney(t.tax_amount != null ? t.tax_amount : t.tax)}</span></div>
+      <div class="row"><span>VAT 5%</span><span>${svFormatMoney(t.tax_amount != null ? t.tax_amount : t.tax)}</span></div>
       <div class="row grand"><span>Total</span><span>${svFormatMoney(t.total)}</span></div>
     `;
     const ccsItems = document.getElementById("ccsItems");
@@ -2629,8 +2959,9 @@
         product_id: c.product_id,
         name: c.name,
         price: c.price,
-        tax_percent: c.tax_percent,
+        tax_percent: c.tax_percent != null ? c.tax_percent : 5,
         qty: c.qty,
+        discount: Number(c.discount) || 0,
       })),
       discount,
       notes: document.getElementById("notesInput").value.trim(),
@@ -2652,6 +2983,7 @@
       return;
     }
     toast("Table " + activeTable + " · " + res.invoice_number + " · " + svFormatMoney(res.total), "ok");
+    try { downloadInvoicePng(res, cart.slice()); } catch (err) {}
     cart = [];
     document.getElementById("discountInput").value = "";
     document.getElementById("notesInput").value = "";
@@ -2661,6 +2993,42 @@
     renderCart();
     await loadProducts();
     backToTables();
+  }
+
+  function downloadInvoicePng(res, items) {
+    const w = 420, h = 160 + Math.max(1, items.length) * 28 + 120;
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#1800AD";
+    ctx.fillRect(0, 0, w, 48);
+    ctx.fillStyle = "#fff";
+    ctx.font = "700 18px Inter, system-ui, sans-serif";
+    ctx.fillText("Shrivo Invoice", 20, 30);
+    ctx.fillStyle = "#1E1B2E";
+    ctx.font = "600 13px Inter, system-ui, sans-serif";
+    let y = 72;
+    ctx.fillText(String(res.invoice_number || ""), 20, y); y += 22;
+    ctx.fillStyle = "#64748B";
+    ctx.font = "12px Inter, system-ui, sans-serif";
+    ctx.fillText("Table: " + String(activeTable || "—") + "  ·  " + new Date().toLocaleString(), 20, y); y += 28;
+    ctx.fillStyle = "#1E1B2E";
+    items.forEach((it) => {
+      const line = (Number(it.price) || 0) * (Number(it.qty) || 0) - (Number(it.discount) || 0);
+      ctx.fillText((it.name || "Item") + "  ×" + (it.qty || 0), 20, y);
+      ctx.fillText(line.toFixed(2), w - 80, y);
+      y += 26;
+    });
+    y += 10;
+    ctx.fillStyle = "#1800AD";
+    ctx.font = "700 16px Inter, system-ui, sans-serif";
+    ctx.fillText("Total  " + svFormatMoney(res.total), 20, y);
+    const a = document.createElement("a");
+    a.href = c.toDataURL("image/png");
+    a.download = (res.invoice_number || "invoice") + ".png";
+    a.click();
   }
 
   function holdTable() {
@@ -2743,7 +3111,42 @@
   document.getElementById("clientName").addEventListener("change", persistActive);
   document.getElementById("notesInput").addEventListener("change", persistActive);
   document.getElementById("payMethod").addEventListener("change", persistActive);
-  document.getElementById("payBtn")?.addEventListener("click", () => charge("paid"));
+  document.getElementById("payBtn")?.addEventListener("click", () => openPayModal());
+  function openPayModal() {
+    if (!activeTable) return toast("Select a table first", "err");
+    if (!cart.length) return toast("Cart is empty", "err");
+    const t = cartTotals();
+    const box = document.getElementById("paySummary");
+    if (box) {
+      box.innerHTML = `
+        <div><span>Subtotal</span><span>${svFormatMoney(t.subtotal)}</span></div>
+        <div><span>VAT 5%</span><span>${svFormatMoney(t.tax_amount != null ? t.tax_amount : t.tax)}</span></div>
+        <div><span>Discount</span><span>${svFormatMoney(t.discount)}</span></div>
+        <div class="grand"><span>Bill total</span><span>${svFormatMoney(t.total)}</span></div>`;
+    }
+    document.querySelectorAll("#payModes [data-pay]").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-pay") === (document.getElementById("payMethod").value || "cash"));
+    });
+    openModal("payModal");
+  }
+  document.querySelectorAll("[data-close-pay]").forEach((el) => el.addEventListener("click", () => closeModal("payModal")));
+  document.querySelectorAll("#payModes [data-pay]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#payModes [data-pay]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("payMethod").value = btn.getAttribute("data-pay") === "partial" ? "cash" : btn.getAttribute("data-pay");
+    });
+  });
+  document.getElementById("payProceedBtn")?.addEventListener("click", async () => {
+    const modeBtn = document.querySelector("#payModes [data-pay].active");
+    const mode = modeBtn ? modeBtn.getAttribute("data-pay") : "cash";
+    closeModal("payModal");
+    if (mode === "partial") await charge("partial");
+    else {
+      document.getElementById("payMethod").value = mode;
+      await charge("paid");
+    }
+  });
   document.getElementById("saveBtn")?.addEventListener("click", () => {
     const btn = document.getElementById("saveBtn");
     persistActive();
@@ -2770,6 +3173,11 @@
     const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
     const floor = document.getElementById("floorScreen").classList.contains("active");
     const bill = document.getElementById("billScreen").classList.contains("active");
+    const anyModal = [...document.querySelectorAll(".confirm-modal")].some((m) => !m.hidden && !m.hasAttribute("hidden"));
+    if (anyModal) {
+      // Esc closes handled by modal listeners; block cart shortcuts
+      return;
+    }
 
     // Always
     if (e.key === "Escape") {
@@ -2805,7 +3213,7 @@
     // Function keys
     if (e.key === "F2") { e.preventDefault(); persistActive(); toast("Bill saved", "ok"); return; }
     if (e.key === "F3") { e.preventDefault(); charge("partial"); return; }
-    if (e.key === "F4") { e.preventDefault(); charge("paid"); return; }
+    if (e.key === "F4") { e.preventDefault(); openPayModal(); return; }
 
     if (typing && e.target.id === "searchInput") {
       // digits 1-9 while search focused still allowed after blur - skip
@@ -3115,13 +3523,18 @@
   // Discount modal AED or %
   let discType = "aed";
   document.getElementById("discountBtn")?.addEventListener("click", () => {
-    const m = document.getElementById("discountModal");
-    if (!m) return;
-    document.getElementById("discountValueInput").value =
-      document.getElementById("discountPctInput").value ||
-      document.getElementById("discountInput").value || "";
-    m.hidden = false;
-    m.removeAttribute("hidden");
+    if (!cart.length) return toast("Add items first", "err");
+    const line = cart[selectedLine] || cart[0];
+    if (!line) return;
+    selectedLine = cart.indexOf(line);
+    const max = (Number(line.price) || 0) * (Number(line.qty) || 0);
+    const cur = Number(line.discount) || 0;
+    const v = prompt("Discount for " + (line.name || "item") + " (AED, max " + max.toFixed(2) + ")", String(cur || ""));
+    if (v == null) return;
+    line.discount = Math.min(max, Math.max(0, Number(v) || 0));
+    document.getElementById("discountBtn").classList.toggle("has-disc", cart.some((c) => Number(c.discount) > 0));
+    renderCart();
+    persistActive();
   });
   document.querySelectorAll("[data-close-discount]").forEach((el) => {
     el.addEventListener("click", () => {
