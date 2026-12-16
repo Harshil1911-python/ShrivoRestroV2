@@ -161,11 +161,11 @@ async function svSeedDefaults() {
       return d.toISOString().slice(0, 10);
     };
     const demos = [
-      { name: "Espresso", price: 12, stock: 100, unit: "pcs", tax_percent: 5, sku: "ESP-001" },
-      { name: "Cappuccino", price: 18, stock: 80, unit: "pcs", tax_percent: 5, sku: "CAP-001" },
-      { name: "Croissant", price: 9, stock: 8, unit: "pcs", tax_percent: 5, sku: "CRO-001", expiry_date: inDays(5), low_stock_limit: 10 },
-      { name: "Mineral Water 500ml", price: 4, stock: 200, unit: "pcs", tax_percent: 5, sku: "WAT-001" },
-      { name: "Sandwich Club", price: 28, stock: 6, unit: "pcs", tax_percent: 5, sku: "SAN-001", expiry_date: inDays(2), low_stock_limit: 10 },
+      { name: "Espresso", price: 12, stock: 100, unit: "pcs", tax_percent: 5, sku: "ESP-001", category: "Coffee" },
+      { name: "Cappuccino", price: 18, stock: 80, unit: "pcs", tax_percent: 5, sku: "CAP-001", category: "Coffee" },
+      { name: "Croissant", price: 9, stock: 8, unit: "pcs", tax_percent: 5, sku: "CRO-001", expiry_date: inDays(5), low_stock_limit: 10, category: "Bakery" },
+      { name: "Mineral Water 500ml", price: 4, stock: 200, unit: "pcs", tax_percent: 5, sku: "WAT-001", category: "Beverages" },
+      { name: "Sandwich Club", price: 28, stock: 6, unit: "pcs", tax_percent: 5, sku: "SAN-001", expiry_date: inDays(2), low_stock_limit: 10, category: "Food" },
       { name: "Fresh Milk 1L", price: 7, stock: 4, unit: "L", tax_percent: 5, sku: "MLK-001", expiry_date: inDays(3), low_stock_limit: 10, kind: "raw" },
       { name: "Flour 1kg", price: 5, stock: 12, unit: "kg", tax_percent: 0, sku: "FLR-001", kind: "raw", low_stock_limit: 15 },
       { name: "Espresso Beans 250g", price: 22, stock: 9, unit: "bag", tax_percent: 5, sku: "BEAN-001", kind: "raw", low_stock_limit: 10 },
@@ -311,6 +311,7 @@ async function svSaveProduct(body) {
     unit: body.unit || "pcs",
     tax_percent: Number(body.tax_percent) || 0,
     sku: (body.sku || "").trim(),
+    category: (body.category || body.group || "General").trim() || "General",
     low_stock_limit: Number(body.low_stock_limit) || 10,
     kind: body.kind === "raw" ? "raw" : "finished",
     expiry_date: body.expiry_date || null,
@@ -562,3 +563,29 @@ window.svSaveTableLayout = svSaveTableLayout;
 window.svGetOpenTables = svGetOpenTables;
 window.svSaveOpenTables = svSaveOpenTables;
 window.svDefaultTableLayout = svDefaultTableLayout;
+
+
+/* ---------- Clients ---------- */
+async function svListClients() {
+  return await svGetAll("clients");
+}
+async function svSaveClient(body) {
+  const row = {
+    name: (body.name || "").trim(),
+    phone: (body.phone || "").trim(),
+    email: (body.email || "").trim(),
+    notes: (body.notes || "").trim(),
+    created_at: body.created_at || new Date().toISOString(),
+  };
+  if (!row.name) return { ok: false, error: "Name required" };
+  if (body.id) {
+    row.id = body.id;
+    await svPut("clients", row);
+    return { ok: true, id: body.id };
+  }
+  const id = await svAdd("clients", row);
+  return { ok: true, id };
+}
+window.svListClients = svListClients;
+window.svSaveClient = svSaveClient;
+

@@ -458,6 +458,7 @@
         <div class="page-header-actions">
           <button type="button" class="btn-secondary" id="addLevelBtn">+ Level</button>
           <button type="button" class="btn-secondary" id="addAreaBtn">+ Area</button>
+          <button type="button" class="btn-secondary" id="editLayoutBtn">Edit layout</button>
           <button type="button" class="btn-primary" id="addTableBtn">+ Table</button>
         </div>
       </header>
@@ -543,6 +544,21 @@
       </section>
     </section>
   </main>
+</div>
+
+
+<!-- Fullscreen floor layout editor (matches billing tables view) -->
+<div id="layoutEditorOverlay" class="layout-editor-overlay" hidden>
+  <div class="layout-editor-bar">
+    <div class="layout-editor-title">Edit floor layout</div>
+    <div class="layout-editor-actions">
+      <label class="layout-editor-level">Level
+        <select id="editorLevelSelect"></select>
+      </label>
+      <button type="button" class="btn-secondary" id="editorDoneBtn">Done</button>
+    </div>
+  </div>
+  <div id="editorFloorCanvas" class="layout-editor-canvas" aria-label="Fullscreen table layout"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1488,6 +1504,65 @@
     applyLayoutPreset(v);
     e.target.value = "";
   });
+
+
+  function openLayoutEditor() {
+    ensureLayout();
+    const overlay = document.getElementById("layoutEditorOverlay");
+    const levelSel = document.getElementById("editorLevelSelect");
+    if (!overlay || !levelSel) return;
+    levelSel.innerHTML = layoutState.levels.map((l) =>
+      `<option value="${esc(l.id)}">${esc(l.name)}</option>`
+    ).join("");
+    const mainLevel = document.getElementById("layoutLevelSelect");
+    if (mainLevel && mainLevel.value) levelSel.value = mainLevel.value;
+    overlay.hidden = false;
+    overlay.removeAttribute("hidden");
+    document.body.style.overflow = "hidden";
+    renderEditorCanvas();
+  }
+  function closeLayoutEditor() {
+    const overlay = document.getElementById("layoutEditorOverlay");
+    if (overlay) {
+      overlay.hidden = true;
+      overlay.setAttribute("hidden", "");
+    }
+    document.body.style.overflow = "";
+    renderTableLayout();
+  }
+  function renderEditorCanvas() {
+    ensureLayout();
+    const canvas = document.getElementById("editorFloorCanvas");
+    const levelSel = document.getElementById("editorLevelSelect");
+    if (!canvas || !levelSel) return;
+    const levelId = levelSel.value || (layoutState.levels[0] && layoutState.levels[0].id);
+    const tables = layoutState.tables.filter((t) => t.levelId === levelId && t.active !== 0);
+    let maxX = 800, maxY = 500;
+    tables.forEach((t) => {
+      const w = Number(t.w) > 40 ? Number(t.w) : 140;
+      const h = Number(t.h) > 40 ? Number(t.h) : 128;
+      maxX = Math.max(maxX, (Number(t.x) || 0) + w + 40);
+      maxY = Math.max(maxY, (Number(t.y) || 0) + h + 40);
+    });
+    canvas.style.minWidth = maxX + "px";
+    canvas.style.minHeight = Math.max(maxY, 480) + "px";
+    canvas.innerHTML = tables.map((t) => {
+      const area = layoutState.areas.find((a) => a.id === t.areaId);
+      const w = Number(t.w) > 40 ? Number(t.w) : 140;
+      const h = Number(t.h) > 40 ? Number(t.h) : 128;
+      return `<div class="floor-table" data-id="${esc(t.id)}" style="left:${Number(t.x)||40}px;top:${Number(t.y)||40}px;width:${w}px;height:${h}px">
+        <div class="ft-name">${esc(t.name)}</div>
+        <div class="ft-bill">No Ongoing Bill</div>
+        <div class="ft-amount">N/A</div>
+        <div class="ft-meta">${esc(area ? area.name : "—")} · ${Number(t.seats)||4} seats</div>
+        <div class="resize-handle" data-resize="${esc(t.id)}"></div>
+      </div>`;
+    }).join("");
+    canvas.querySelectorAll(".floor-table").forEach((el) => bindTableDrag(el));
+  }
+  document.getElementById("editLayoutBtn")?.addEventListener("click", openLayoutEditor);
+  document.getElementById("editorDoneBtn")?.addEventListener("click", closeLayoutEditor);
+  document.getElementById("editorLevelSelect")?.addEventListener("change", renderEditorCanvas);
 
   document.getElementById("layoutLevelSelect")?.addEventListener("change", renderTableLayout);
   document.getElementById("layoutAreaFilter")?.addEventListener("change", renderTableLayout);

@@ -161,11 +161,11 @@ async function svSeedDefaults() {
       return d.toISOString().slice(0, 10);
     };
     const demos = [
-      { name: "Espresso", price: 12, stock: 100, unit: "pcs", tax_percent: 5, sku: "ESP-001" },
-      { name: "Cappuccino", price: 18, stock: 80, unit: "pcs", tax_percent: 5, sku: "CAP-001" },
-      { name: "Croissant", price: 9, stock: 8, unit: "pcs", tax_percent: 5, sku: "CRO-001", expiry_date: inDays(5), low_stock_limit: 10 },
-      { name: "Mineral Water 500ml", price: 4, stock: 200, unit: "pcs", tax_percent: 5, sku: "WAT-001" },
-      { name: "Sandwich Club", price: 28, stock: 6, unit: "pcs", tax_percent: 5, sku: "SAN-001", expiry_date: inDays(2), low_stock_limit: 10 },
+      { name: "Espresso", price: 12, stock: 100, unit: "pcs", tax_percent: 5, sku: "ESP-001", category: "Coffee" },
+      { name: "Cappuccino", price: 18, stock: 80, unit: "pcs", tax_percent: 5, sku: "CAP-001", category: "Coffee" },
+      { name: "Croissant", price: 9, stock: 8, unit: "pcs", tax_percent: 5, sku: "CRO-001", expiry_date: inDays(5), low_stock_limit: 10, category: "Bakery" },
+      { name: "Mineral Water 500ml", price: 4, stock: 200, unit: "pcs", tax_percent: 5, sku: "WAT-001", category: "Beverages" },
+      { name: "Sandwich Club", price: 28, stock: 6, unit: "pcs", tax_percent: 5, sku: "SAN-001", expiry_date: inDays(2), low_stock_limit: 10, category: "Food" },
       { name: "Fresh Milk 1L", price: 7, stock: 4, unit: "L", tax_percent: 5, sku: "MLK-001", expiry_date: inDays(3), low_stock_limit: 10, kind: "raw" },
       { name: "Flour 1kg", price: 5, stock: 12, unit: "kg", tax_percent: 0, sku: "FLR-001", kind: "raw", low_stock_limit: 15 },
       { name: "Espresso Beans 250g", price: 22, stock: 9, unit: "bag", tax_percent: 5, sku: "BEAN-001", kind: "raw", low_stock_limit: 10 },
@@ -231,7 +231,7 @@ function svLogout() {
 function svRequireRole(...roles) {
   const s = svGetSession();
   if (!s) {
-    window.location.replace("login.html");
+    window.location.replace("/login");
     return null;
   }
   if (roles.length && !roles.includes(s.role)) {
@@ -242,9 +242,9 @@ function svRequireRole(...roles) {
 }
 
 function svRoleHome(role) {
-  if (role === "console") return "console.html";
-  if (role === "accountant") return "accountant.html";
-  return "billing.html";
+  if (role === "console") return "/console";
+  if (role === "accountant") return "/accountant";
+  return "/billing";
 }
 
 /* ---------- Users (console only) ---------- */
@@ -311,6 +311,7 @@ async function svSaveProduct(body) {
     unit: body.unit || "pcs",
     tax_percent: Number(body.tax_percent) || 0,
     sku: (body.sku || "").trim(),
+    category: (body.category || body.group || "General").trim() || "General",
     low_stock_limit: Number(body.low_stock_limit) || 10,
     kind: body.kind === "raw" ? "raw" : "finished",
     expiry_date: body.expiry_date || null,
@@ -476,3 +477,115 @@ window.svGet = svGet;
 window.svPut = svPut;
 window.svAdd = svAdd;
 window.svDelete = svDelete;
+
+
+/* ---------- Floor / table layout (console-managed) ---------- */
+const SV_LAYOUT_KEY = "sv_table_layout";
+const SV_OPEN_TABLES_KEY = "sv_open_tables";
+
+function svDefaultTableLayout() {
+  const levels = [
+    { id: "lvl-1", name: "Ground Floor" },
+    { id: "lvl-2", name: "First Floor" },
+  ];
+  const areas = [
+    { id: "area-main", name: "Main Dining", levelId: "lvl-1" },
+    { id: "area-patio", name: "Patio", levelId: "lvl-1" },
+    { id: "area-up", name: "Upper Hall", levelId: "lvl-2" },
+  ];
+  const tables = [];
+  for (let i = 1; i <= 12; i++) {
+    const col = (i - 1) % 4;
+    const row = Math.floor((i - 1) / 4);
+    tables.push({
+      id: "t-" + i,
+      name: "Table " + i,
+      levelId: "lvl-1",
+      areaId: i <= 8 ? "area-main" : "area-patio",
+      x: 40 + col * 160,
+      y: 40 + row * 150,
+      w: 140,
+      h: 128,
+      seats: 4,
+      active: 1,
+    });
+  }
+  for (let i = 13; i <= 16; i++) {
+    const col = (i - 13) % 4;
+    tables.push({
+      id: "t-" + i,
+      name: "Table " + i,
+      levelId: "lvl-2",
+      areaId: "area-up",
+      x: 40 + col * 160,
+      y: 40,
+      w: 140,
+      h: 128,
+      seats: 4,
+      active: 1,
+    });
+  }
+  return { levels, areas, tables, version: 1 };
+}
+
+function svGetTableLayout() {
+  try {
+    const raw = localStorage.getItem(SV_LAYOUT_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.tables) && parsed.tables.length) return parsed;
+    }
+  } catch (e) {}
+  const def = svDefaultTableLayout();
+  localStorage.setItem(SV_LAYOUT_KEY, JSON.stringify(def));
+  return def;
+}
+
+function svSaveTableLayout(layout) {
+  localStorage.setItem(SV_LAYOUT_KEY, JSON.stringify(layout));
+  return layout;
+}
+
+function svGetOpenTables() {
+  try {
+    return JSON.parse(localStorage.getItem(SV_OPEN_TABLES_KEY) || "{}") || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function svSaveOpenTables(map) {
+  localStorage.setItem(SV_OPEN_TABLES_KEY, JSON.stringify(map || {}));
+}
+
+window.svGetTableLayout = svGetTableLayout;
+window.svSaveTableLayout = svSaveTableLayout;
+window.svGetOpenTables = svGetOpenTables;
+window.svSaveOpenTables = svSaveOpenTables;
+window.svDefaultTableLayout = svDefaultTableLayout;
+
+
+/* ---------- Clients ---------- */
+async function svListClients() {
+  return await svGetAll("clients");
+}
+async function svSaveClient(body) {
+  const row = {
+    name: (body.name || "").trim(),
+    phone: (body.phone || "").trim(),
+    email: (body.email || "").trim(),
+    notes: (body.notes || "").trim(),
+    created_at: body.created_at || new Date().toISOString(),
+  };
+  if (!row.name) return { ok: false, error: "Name required" };
+  if (body.id) {
+    row.id = body.id;
+    await svPut("clients", row);
+    return { ok: true, id: body.id };
+  }
+  const id = await svAdd("clients", row);
+  return { ok: true, id };
+}
+window.svListClients = svListClients;
+window.svSaveClient = svSaveClient;
+
